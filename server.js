@@ -3,11 +3,11 @@ const mongoose = require('mongoose');
 const morgan = require('morgan');
 const bodyParser = require('body-parser');
 
-// Import the fund raiser route
-const FundRaiserRoute = require('./routes/fundRaiser');
+// Import the issue route
+const IssueRoute = require('./routes/issue');
 
 // Connect to MongoDB
-mongoose.connect('mongodb+srv://Kishore:Kishore7!@practice.mbhzktk.mongodb.net/FundDB', {
+mongoose.connect('mongodb://localhost:27017/', {
     useNewUrlParser: true,
     useUnifiedTopology: true
 });
@@ -28,6 +28,19 @@ const app = express();
 // Use morgan for logging HTTP requests
 app.use(morgan('dev'));
 
+// Add CORS middleware FIRST
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type');
+  
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(200);
+  } else {
+    next();
+  }
+});
+
 // Body-parser middleware for parsing request bodies
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
@@ -39,5 +52,5 @@ app.listen(PORT, () => {
     console.log(`Server is running on Port ${PORT}`);
 });
 
-// Use the FundRaiser API routes
-app.use('/api/fundraiser', FundRaiserRoute);
+// Use the Issue API routes
+app.use('/api/issue', IssueRoute);
