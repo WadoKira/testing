@@ -7,7 +7,7 @@ const bodyParser = require('body-parser');
 const IssueRoute = require('./routes/issue');
 
 // Connect to MongoDB
-mongoose.connect('mongodb://localhost:27017/', {
+mongoose.connect('mongodb+srv://admin:admin@cluster0.ksjz8ih.mongodb.net', {
     useNewUrlParser: true,
     useUnifiedTopology: true
 });
